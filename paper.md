@@ -2,7 +2,7 @@
 
 **OEIS A390148 中关于 $p\equiv2\pmod3$ 的一条猜想的完整初等证明**
 
-研究日期：2026 年 12 月 4 日。本文为 AI 辅助研究稿。
+研究日期：2026 年 12 月 4 日。
 
 ## 摘要
 
@@ -187,7 +187,7 @@ N(u,v)=p^{2t}N(U,V).
 设
 
 ```math
-L=\operatorname{lcm}(r_1,r_2,r_3,r_4),\qquad x_i=L/r_i.\qquad\text{(8)}
+L=\mathrm{lcm}(r_1,r_2,r_3,r_4),\qquad x_i=L/r_i.\qquad\text{(8)}
 ```
 
 由式 (3) 得
@@ -199,11 +199,7 @@ L=\operatorname{lcm}(r_1,r_2,r_3,r_4),\qquad x_i=L/r_i.\qquad\text{(8)}
 在整数中展开并除以 2，得到
 
 ```math
-\begin{aligned}
-E(x_1,x_2,x_3,x_4)
-&:=\sum_i x_i^2-\sum_{i<j}x_ix_j\\[2pt]
-&=0.
-\end{aligned}\qquad\text{(9)}
+E(x_1,x_2,x_3,x_4):=\sum_{i=1}^{4}x_i^2-\sum_{i=1}^{3}\sum_{j=i+1}^{4}x_ix_j=0.\qquad\text{(9)}
 ```
 
 这一步是在整数中除以 2，随后才作模素数运算，因此不要求 2 在 $\mathbb F_p$ 中可逆。
