@@ -1,0 +1,29 @@
+{
+  "arithmetic": "exact integers; no floating point or third-party libraries",
+  "symbolic_polynomial_identity": "passed",
+  "finite_field_pairs_checked": 289539,
+  "prime_bound": 200,
+  "published_quadruples_checked": 1128,
+  "published_inert_prime_occurrences": {
+    "2": 831,
+    "5": 176,
+    "11": 52,
+    "17": 28,
+    "23": 17,
+    "29": 12,
+    "41": 4,
+    "47": 4,
+    "53": 4,
+    "59": 4,
+    "71": 1
+  },
+  "curvature_bound": 120,
+  "exhaustive_curvature_quadruples_checked": 471,
+  "generated_inert_prime_occurrences": {
+    "2": 374,
+    "5": 79
+  },
+  "explicit_examples_checked": 5,
+  "source_data_sha256": "50f1f6a5f9598aa3997b7fcd1f585a9576400aaffaaef2330505de5a1fd46b20",
+  "scope": "Finite checks supplement the general proof in paper.md."
+}

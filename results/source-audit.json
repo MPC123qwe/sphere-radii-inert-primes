@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-12-04",
+  "selected_assertion": "OEIS A390148: p = 2 mod 3, equal positive even valuations of three radii",
+  "oeis_revision": "23, 2025-11-17",
+  "oeis_url": "https://oeis.org/A390148",
+  "catalogue_url": "https://lefttosolve.com/p/oeis-a390148",
+  "catalogue_accepted_assertion": "The distinct p = 1 mod 3 shared-divisibility assertion",
+  "selected_assertion_status": "Still conjectural in retrieved OEIS source; not covered by the inspected prior proof. Global priority unverified.",
+  "retrieved_source_hashes": {
+    "a390148.txt": "4a65cf23be379c21548091e3e90bc328b507cd7bf0552dff07b031f8931a3b41",
+    "a390148-site.json": "f6adee6a0556fcf38f26e615a944a84bbe9e8710c99573d372ac80631855003f",
+    "a390148-pr-proof.lean": "a3687e728d8505e1365e93ff153accdad1debae1a00ac014cc752174300463e3"
+  }
+}
