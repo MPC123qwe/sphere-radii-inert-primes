@@ -1,6 +1,6 @@
 # 相切球整数半径的偶赋值定理
 
-## ——OEIS A390148 中关于 $p\equiv2\pmod3$ 的一条猜想的完整初等证明
+**OEIS A390148 中关于 $p\equiv2\pmod3$ 的一条猜想的完整初等证明**
 
 研究日期：2026 年 12 月 4 日。本文为 AI 辅助研究稿。
 
@@ -32,43 +32,33 @@ OEIS 先说明有关现象在前 1000 行中观察到，并将向无限范围推
 
 设四个球位于同一平面的一侧，均与该平面相切，并且两两外切。半径为
 
-$$
+```math
 r_1,r_2,r_3,r_4\in\mathbb Z_{>0}.
-$$
+```
 
 称半径四元组是**原始的**，若
 
-$$
-\gcd(r_1,r_2,r_3,r_4)=1.
-\tag{1}
-$$
+```math
+\gcd(r_1,r_2,r_3,r_4)=1.\qquad\text{(1)}
+```
 
 这里是四个数的共同最大公因数，不要求任意两个互素。相等半径允许出现，四个球始终按四个坐标计数。
 
 对于素数 $p$ 及非零整数 $a$，定义
 
-$$
+```math
 \nu_p(a)=\max\{e\in\mathbb Z_{\ge0}:p^e\mid a\}.
-$$
+```
 
 负整数的赋值取其绝对值的赋值。本文不需要给 $\nu_p(0)$ 赋值。
 
 ### 2.2 所选猜想的准确数学表述
 
-**猜想 H。** 对任意原始半径四元组，以及任意满足 $p\equiv2\pmod3$ 的素数 $p$，若 $p\mid r_i$ 对至少一个下标成立，则存在整数 $e\ge1$，使
+**猜想 H。** 对任意原始半径四元组，以及任意满足 $p\equiv2\pmod3$ 的素数 $p$，若 $p\mid r_i$ 对至少一个下标成立，则存在整数 $e\ge1$，使赋值四元组 $(\nu_p(r_1),\nu_p(r_2),\nu_p(r_3),\nu_p(r_4))$ 是下列四元组的一个排列：
 
-$$
-\bigl(\nu_p(r_1),\nu_p(r_2),\nu_p(r_3),\nu_p(r_4)\bigr)
-$$
-
-是
-
-$$
-(0,2e,2e,2e)
-\tag{2}
-$$
-
-的一个排列。
+```math
+(0,2e,2e,2e)\qquad\text{(2)}
+```
 
 共同互素条件决定了第四个指数为零：一旦另外三个指数同为正数，第四个若也为正，就会违反式 (1)。因此式 (2) 精确表达了原始来源中关于整除指数的断言。
 
@@ -76,17 +66,16 @@ $$
 
 **定理 1。** 设正整数 $r_1,r_2,r_3,r_4$ 满足式 (1) 及
 
-$$
+```math
 \left(\sum_{i=1}^4\frac1{r_i}\right)^2
-=3\sum_{i=1}^4\frac1{r_i^2}.
-\tag{3}
-$$
+=3\sum_{i=1}^4\frac1{r_i^2}.\qquad\text{(3)}
+```
 
 则对任意素数 $p\equiv2\pmod3$，其半径赋值四元组或者为
 
-$$
+```math
 (0,0,0,0),
-$$
+```
 
 或者是式 (2) 的一个排列，其中 $e\ge1$。
 
@@ -100,47 +89,50 @@ $$
 
 **引理 1。** 第二节中的几何配置满足式 (3)。
 
-**证明。** 取切平面为 $z=0$，第 $i$ 个球心为 $(q_i,r_i)$，其中 $q_i\in\mathbb R^2$。两球外切给出
+**证明。** 取切平面为 $z=0$，第 $i$ 个球心为 $(q_i,r_i)$，其中 $q_i\in\mathbb R^2$。以下 $\lVert\cdot\rVert_2$ 表示欧几里得范数。两球外切给出
 
-$$
-|q_i-q_j|^2=(r_i+r_j)^2-(r_i-r_j)^2=4r_ir_j
-\quad(i\ne j).
-\tag{4}
-$$
+```math
+\begin{aligned}
+\lVert q_i-q_j\rVert_2^2
+&=(r_i+r_j)^2-(r_i-r_j)^2\\[2pt]
+&=4r_ir_j,\qquad i\ne j.
+\end{aligned}\qquad\text{(4)}
+```
 
 四个平面点存在非平凡仿射关系：可以选取不全为零的实数 $\lambda_i$，使
 
-$$
+```math
 \sum_i\lambda_i=0,\qquad \sum_i\lambda_iq_i=0.
-$$
+```
 
 记
 
-$$
-A=\sum_i\lambda_i r_i,\qquad C=\sum_i\lambda_i|q_i|^2.
-$$
+```math
+A=\sum_i\lambda_i r_i,\qquad C=\sum_i\lambda_i\lVert q_i\rVert_2^2.
+```
 
 对每个 $j$，利用上述仿射关系和式 (4)，有
 
-$$
-C=\sum_i\lambda_i|q_i-q_j|^2
-=4r_j(A-\lambda_jr_j).
-$$
+```math
+\begin{aligned}
+C&=\sum_i\lambda_i\lVert q_i-q_j\rVert_2^2\\[2pt]
+ &=4r_j(A-\lambda_jr_j).
+\end{aligned}
+```
 
 所以
 
-$$
-\lambda_j=\frac A{r_j}-\frac C{4r_j^2}.
-\tag{5}
-$$
+```math
+\lambda_j=\frac A{r_j}-\frac C{4r_j^2}.\qquad\text{(5)}
+```
 
 若 $C=0$，将式 (5) 乘以 $r_j$ 后求和得 $A=4A$，因而 $A=0$，进而所有 $\lambda_j=0$，矛盾。故 $C\ne0$。
 
 记 $S_1=\sum_j1/r_j$、$S_2=\sum_j1/r_j^2$。对式 (5) 求和，以及乘以 $r_j$ 后求和，分别得到
 
-$$
+```math
 AS_1=\frac C4S_2,\qquad 3A=\frac C4S_1.
-$$
+```
 
 消去 $A,C$ 即得 $S_1^2=3S_2$。证毕。
 
@@ -148,47 +140,45 @@ $$
 
 定义
 
-$$
+```math
 N(u,v)=u^2-uv+v^2.
-$$
+```
 
 **引理 2。** 设素数 $p\equiv2\pmod3$。则
 
-$$
+```math
 N(u,v)\equiv0\pmod p
 \quad\Longleftrightarrow\quad
-u\equiv v\equiv0\pmod p.
-\tag{6}
-$$
+u\equiv v\equiv0\pmod p.\qquad\text{(6)}
+```
 
 **证明。** 反向显然。正向在有限域 $\mathbb F_p$ 中证明。如果 $v=0$，则 $u^2=0$，所以 $u=0$。若 $v\ne0$，令 $t=-u/v$，则
 
-$$
+```math
 t^2+t+1=0.
-$$
+```
 
 于是 $t\ne0$、$t^3=1$。又因 $p\ne3$，代入 $t=1$ 得到非零的 3，故 $t\ne1$。
 
 写 $p=3h+2$。有限域非零元素满足 $t^{p-1}=1$：这是因为乘以 $t$ 置换所有非零剩余类，将它们相乘后消去非零乘积即可。因而
 
-$$
+```math
 1=t^{p-1}=t^{3h+1}=t,
-$$
+```
 
 矛盾。此论证也包含 $p=2$，此时 $h=0$。证毕。
 
 **引理 3。** 在引理 2 的条件下，若整数 $u,v$ 不全为零，则 $N(u,v)$ 的 $p$-赋值为偶数。更准确地，若 $p^t$ 是同时整除 $u,v$ 的最大 $p$ 的幂，则
 
-$$
-\nu_p(N(u,v))=2t.
-\tag{7}
-$$
+```math
+\nu_p(N(u,v))=2t.\qquad\text{(7)}
+```
 
 **证明。** 写 $u=p^tU$、$v=p^tV$，其中 $U,V$ 不同时被 $p$ 整除。引理 2 保证 $p\nmid N(U,V)$，而
 
-$$
+```math
 N(u,v)=p^{2t}N(U,V).
-$$
+```
 
 这就给出式 (7)。$N(u,v)=((2u-v)^2+3v^2)/4>0$，所以赋值有定义。证毕。
 
@@ -196,33 +186,33 @@ $$
 
 设
 
-$$
-L=\operatorname{lcm}(r_1,r_2,r_3,r_4),\qquad x_i=L/r_i.
-\tag{8}
-$$
+```math
+L=\operatorname{lcm}(r_1,r_2,r_3,r_4),\qquad x_i=L/r_i.\qquad\text{(8)}
+```
 
 由式 (3) 得
 
-$$
+```math
 \left(\sum_i x_i\right)^2=3\sum_i x_i^2.
-$$
+```
 
 在整数中展开并除以 2，得到
 
-$$
+```math
+\begin{aligned}
 E(x_1,x_2,x_3,x_4)
-:={\sum_i x_i^2}-{\sum_{i<j}x_ix_j}=0.
-\tag{9}
-$$
+&:=\sum_i x_i^2-\sum_{i<j}x_ix_j\\[2pt]
+&=0.
+\end{aligned}\qquad\text{(9)}
+```
 
 这一步是在整数中除以 2，随后才作模素数运算，因此不要求 2 在 $\mathbb F_p$ 中可逆。
 
 **引理 4。** 固定素数 $p$，令 $K=\max_i\nu_p(r_i)$，则
 
-$$
-\nu_p(x_i)=K-\nu_p(r_i).
-\tag{10}
-$$
+```math
+\nu_p(x_i)=K-\nu_p(r_i).\qquad\text{(10)}
+```
 
 特别地，至少一个 $x_i$ 不被 $p$ 整除；若式 (1) 成立且 $K>0$，至少一个 $x_i$ 被 $p$ 整除。
 
@@ -238,26 +228,27 @@ $$
 
 若 $m=2$，设两个非零剩余类是 $a,b$，式 (9) 化为
 
-$$
+```math
 a^2-ab+b^2=0,
-$$
+```
 
 与引理 2 矛盾。故只能 $m=3$。证毕。
 
 重排坐标，使
 
-$$
-p\nmid x_1x_2x_3,\qquad p\mid x_4.
-\tag{11}
-$$
+```math
+p\nmid x_1x_2x_3,\qquad p\mid x_4.\qquad\text{(11)}
+```
 
 式 (10) 说明前三个半径的赋值都为 $K$。第四个是唯一可能具有零赋值的半径；由式 (1)，它的赋值必须为零。因此
 
-$$
-(\nu_p(r_1),\nu_p(r_2),\nu_p(r_3),\nu_p(r_4))=(K,K,K,0),
-\qquad \nu_p(x_4)=K.
-\tag{12}
-$$
+```math
+\begin{aligned}
+\bigl(\nu_p(r_1),\nu_p(r_2),\nu_p(r_3),\nu_p(r_4)\bigr)
+&=(K,K,K,0),\\[2pt]
+\nu_p(x_4)&=K.
+\end{aligned}\qquad\text{(12)}
+```
 
 这里已经得到“恰好三个且指数相同”，剩下须证明 $K$ 为偶数。
 
@@ -265,43 +256,39 @@ $$
 
 将式 (9) 模 $p$ 化简并用式 (11)，可得
 
-$$
-x_1^2+x_2^2+x_3^2-x_1x_2-x_1x_3-x_2x_3=0
-\quad\text{于 }\mathbb F_p.
-$$
+```math
+x_1^2+x_2^2+x_3^2-x_1x_2-x_1x_3-x_2x_3\equiv0\pmod p.
+```
 
 左边等于
 
-$$
+```math
 N(x_1-x_3,x_2-x_3).
-$$
+```
 
 引理 2 因而给出
 
-$$
-x_1\equiv x_2\equiv x_3\pmod p.
-\tag{13}
-$$
+```math
+x_1\equiv x_2\equiv x_3\pmod p.\qquad\text{(13)}
+```
 
 在整数中记
 
-$$
+```math
 c=x_3,\quad d=x_4,\quad u=x_1-x_3,\quad v=x_2-x_3.
-$$
+```
 
 于是 $p\nmid c$，而 $p\mid d,u,v$。将 $(x_1,x_2,x_3,x_4)=(c+u,c+v,c,d)$ 代入式 (9)，逐项展开即得
 
-$$
-\boxed{\quad u^2-uv+v^2=d(3c+u+v-d).\quad}
-\tag{14}
-$$
+```math
+\boxed{\quad u^2-uv+v^2=d(3c+u+v-d).\quad}\qquad\text{(14)}
+```
 
 右侧第二个因子模 $p$ 同余于 $3c$，故
 
-$$
-p\nmid(3c+u+v-d),
-\tag{15}
-$$
+```math
+p\nmid(3c+u+v-d),\qquad\text{(15)}
+```
 
 因为 $p\ne3$ 且 $p\nmid c$。
 
@@ -309,12 +296,14 @@ $$
 
 因此引理 3 适用。由式 (12)、(14)、(15)，
 
-$$
-K=\nu_p(d)
-=\nu_p\bigl(d(3c+u+v-d)\bigr)
-=\nu_p(N(u,v))
-=2t.
-$$
+```math
+\begin{aligned}
+K&=\nu_p(d)\\[2pt]
+ &=\nu_p\bigl(d(3c+u+v-d)\bigr)\\[2pt]
+ &=\nu_p(N(u,v))\\[2pt]
+ &=2t.
+\end{aligned}
+```
 
 又因式 (13) 给出 $p\mid u,v$，且两者不全为零，所以 $t\ge1$。取 $e=t$，便得到式 (2)。当 $K=0$ 时，所有半径赋值本来均为零。定理 1 及推论 1 全部得证。$\square$
 
